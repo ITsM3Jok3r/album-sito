@@ -48,4 +48,3 @@ main .shelf{margin-top:22px;max-width:960px;margin-inline:auto}main .shelf b{col
 .prev{left:47em;top:97.6em;width:13em;height:13em}.ply{left:62.5em;top:94em;width:20em;height:20em}.next{left:85em;top:97.6em;width:13em;height:13em}
 .tag{left:81em;top:73em;width:15em;height:7em}.tag b{font-size:3.4em}.led{left:4em;top:75em;width:2.6em;height:4.4em}.l1{display:none}.rul{background-size:5% 14px,0 0}.scw{width:2.4em;height:2.4em}main .shelf{margin-top:18px}}
 @media(max-width:700px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
-nav{font-family:Lexend,system-ui,sans-serif}
