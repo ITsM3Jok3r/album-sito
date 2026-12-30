@@ -6,7 +6,7 @@
 const ALBUM = {
   titolo: 'Luglio corto',
   artista: 'Nome artista',
-  // Bottone in alto per tornare alla home con tutte le idee. A scelta fatta: confronto: false
+  // avviso: riga in cima alla pagina. Con i contenuti veri: avviso: ''
   confronto: true,
   avviso: 'Titoli, copertine e suoni sono di prova',
   brani: [

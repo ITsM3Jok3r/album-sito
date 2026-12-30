@@ -1,37 +1,23 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Album</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/giradischi.css">
 </head><body>
-<header><h1 data-album></h1><p data-artista></p></header>
-<p class="invito">Undici idee per il sito dell'album. Aprile, ascolta un brano e scegli la tua preferita.</p>
 <main>
-<a class="gira" href="giradischi.html"><span class="fig"></span><b><small>1</small> Giradischi</b><span>Il vinile vola sul piatto</span></a>
-<a class="lett" href="mp3.html"><span class="fig"></span><b><small>2</small> MP3</b><span>La ghiera si gira col dito</span></a>
-<a class="spar" href="sparsi.html"><span class="fig"></span><b><small>3</small> Sparsi</b><span>Dischi da trascinare</span></a>
-<a class="port" href="portatile.html"><span class="fig"></span><b><small>4</small> Portatile</b><span>Incide il disco e lo suona</span></a>
-<a class="sint" href="synth.html"><span class="fig"></span><b><small>5</small> Synth</b><span>Tasti, manopole e nastro</span></a>
-<a class="pil" href="pila.html"><span class="fig"></span><b><small>6</small> Pila</b><span>Custodie da scorrere e aprire</span></a>
-<a class="cuf" href="cuffiette.html"><span class="fig"></span><b><small>7</small> Cuffiette</b><span>Il lettore disegnato a mano</span></a>
-<a class="fin" href="finestra.html"><span class="fig"></span><b><small>8</small> Finestra</b><span>Un programma anni '90</span></a>
-<a class="cas" href="cassetta.html"><span class="fig"></span><b><small>9</small> Cassetta</b><span>Lato A e lato B</span></a>
-<a class="reg" href="registratore.html"><span class="fig"></span><b><small>10</small> Registratore</b><span>L'onda scorre sotto l'ago rosso</span></a>
-<a class="pan" href="pannello.html"><span class="fig"></span><b><small>11</small> Pannello</b><span>Levette, barrette e un pomello</span></a>
+<header><h1 data-album></h1><p data-artista></p></header>
+<div class="stage"><div class="deck"><div class="shade"></div><div class="body"></div><div class="front"></div><div class="seam"></div><div class="face"></div>
+<i class="scw" style="left:1.6em;top:1.6em"></i><i class="scw" style="right:1.6em;top:1.6em"></i><i class="scw" style="left:1.6em;bottom:1.6em"></i><i class="scw" style="right:1.6em;bottom:1.6em"></i>
+<i class="led"></i><div class="tag"><b>33⅓</b></div>
+<div class="plate"><div class="mat"><div id="piatto"></div></div></div>
+<div class="lcd"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="tk"></g><g id="wv" fill="#fff"></g></svg><p class="code" id="cd">--</p><p data-t="Scegli"></p></div>
+<div class="cyl k0" data-h="5"></div><div class="cyl k1" data-h="4"></div><div class="cyl k2" data-h="6"></div>
+<button class="cyl prev" data-h="4" data-a="prev" aria-label="Precedente"></button><button class="cyl ply" data-h="3" data-a="tog" aria-label="Riproduci"></button><button class="cyl next" data-h="4" data-a="next" aria-label="Successivo"></button>
+<svg class="tone sh" viewBox="0 0 1 1" aria-hidden="true"></svg><svg class="tone" viewBox="0 0 1 1" aria-hidden="true"></svg></div></div>
+<div class="dash"><p class="nt" data-t="Scegli un vinile"></p><p class="tm"></p><div class="rul"><input class="seek" type="range" value="0" aria-label="Posizione nel brano"></div></div>
+<div class="shelf"></div>
 </main>
 <noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
-<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script>
-<script>
-$('.gira .fig').innerHTML = disco('vin', 0);
-$('.lett .fig').innerHTML = `<span class="mini"><span>${copertina(6)}</span><i></i></span>`;
-$('.spar .fig').innerHTML = [2, 3, 7, 5, 1, 4, 0].map(i => disco('pic', i % BRANI.length)).join('');
-$('.port .fig').innerHTML = `<span class="valigia"><span class="lpm">${copertina(5)}</span></span>`;
-$('.sint .fig').innerHTML = `<span class="minis"><b></b>${'<i></i>'.repeat(4)}${'<u></u>'.repeat(8)}</span>`;
-$('.pil .fig').innerHTML = `<span class="torre">${[3, 0, 1].map((i, k) => `<span style="--c:${tinta(i)};--f:${scura(tinta(i)) ? '#fff' : '#111'}"><i class="${k ? 'alto' : 'basso'}">${copertina(i)}</i><em>${esc(BRANI[i].titolo)}</em></span>`).join('')}</span>`;
-$('.cuf .fig').innerHTML = `<span class="ipo"><u></u><i>${copertina(6)}</i></span>`;
-$('.fin .fig').innerHTML = `<span class="w95"><em>${esc(ALBUM.titolo)}</em><svg viewBox="0 0 60 30" preserveAspectRatio="none">${picchi(3, 30).map((v, i) => `<rect x="${i * 2}" y="${15 - v * 12}" width="2" height="${v * 24}" fill="#dcd9de"/>`).join('')}</svg><u></u></span>`;
-$('.cas .fig').innerHTML = `<span class="k7" style="--c:${tinta(2)}"><em>${esc(BRANI[2].titolo)}</em><i></i><i></i></span>`;
-$('.reg .fig').innerHTML = `<span class="tav"><svg viewBox="0 0 232 40"><path d="${picchi(4, 46).map((v, i) => `M${i * 3 + 12} ${19 - v * 13}v${2 + v * 26}`).join('')}" stroke="#333" stroke-width="1.500"/><path d="M152 4V40" stroke="#d0454c" stroke-width="2"/></svg><b></b><i></i><u></u><u></u></span>`;
-$('.pan .fig').innerHTML = `<span class="fogl"><span><s></s><i></i><em>${esc(BRANI[1].titolo)}</em></span></span>`;
-</script>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script><script src="js/giradischi.js"></script>
 </body></html>

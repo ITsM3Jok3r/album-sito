@@ -160,3 +160,4 @@ document.title = ALBUM.titolo;
 document.body.insertAdjacentHTML('beforeend', '<p id="errore" role="alert" hidden></p>');
 if (ALBUM.confronto && document.body.dataset.pagina)
   document.body.insertAdjacentHTML('afterbegin', `<nav><a class="casa" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>Tutte le idee</a><p>${esc(ALBUM.avviso || '')}</p></nav>`);
+else if (ALBUM.avviso) document.body.insertAdjacentHTML('afterbegin', `<p class="avviso">${esc(ALBUM.avviso)}</p>`);
