@@ -23,7 +23,7 @@ header{text-align:center;margin-bottom:22px}
 .vin{background:radial-gradient(circle,#0000 0 32%,#ffffff30 32.5% 34%,#0000 35%),repeating-radial-gradient(circle,#0000 0 2px,#ffffff1c 2px 3px),#5f6367a3;box-shadow:inset 0 0 0 1px #ffffffb0,inset 0 0 0 3px #ffffff30}
 .vin i{inset:32%}.vin::after{content:"";position:absolute;inset:47.5%;border-radius:50%;background:#ddd}
 .spin{animation:s 1.8s linear infinite paused}.go .spin{animation-play-state:running}@keyframes s{to{transform:rotate(1turn)}}
-@media(max-width:700px){.tabs a{padding:0 11px}header{margin-bottom:16px}}
+@media(max-width:700px){.tabs{margin:0 -8px;max-width:calc(100% + 16px);overflow-x:auto;scrollbar-width:none}.tabs a{padding:0 9px;font-size:14px}header{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
 /* cursore di avanzamento, disegnato a mano: quello di Safari su fondo nero non si vede */
 .seek{-webkit-appearance:none;appearance:none;width:100%;border-radius:15px;cursor:pointer;background:linear-gradient(90deg,var(--pieno) var(--p,0%),var(--vuoto) 0) 50%/100% 4px no-repeat}

@@ -1,0 +1,44 @@
+body{--ink:#1c1b1a;--ar:#ee5a24;background:#e4dfd8}
+main{overflow-x:clip;max-width:1000px;padding-top:clamp(14px,2vw,24px)}
+header{margin:0;position:relative}header p{font-weight:600}
+h1{font-size:clamp(44px,9vw,92px);line-height:.88;letter-spacing:-.06em;color:var(--ar)}h1 span{color:#cfa982}
+/* scena: 100em di larghezza; il piano del disco è un cerchio schiacciato (.407) */
+.stage{position:relative;font-size:calc(min(700px,100vw - 32px)/100);width:100em;height:88em;margin:-5em auto 0}
+.stage>*,.carro svg,.piano>*{position:absolute}.stage svg{overflow:visible}
+.stage>svg,.carro,.carro svg{inset:0;width:100%;height:100%;pointer-events:none}
+.piano{left:48em;top:44em;width:0;height:0;transform:scaleY(.407)}
+.piano>*{width:58em;height:58em;left:-29em;top:-29em;border-radius:50%}
+.gomma{background:repeating-radial-gradient(circle,#0000 0 2.1em,#ffffff14 2.2em 2.5em),#2a2b2d}
+.lp{background:repeating-radial-gradient(circle,#0000 0 2px,#ffffff17 2px 3px),#121213}.lp:empty{display:none}
+.lp i{position:absolute;border-radius:50%;overflow:hidden}
+.lp .liscio{inset:0;background:conic-gradient(#1b1b1d,#29292c 12%,#1b1b1d 25% 50%,#29292c 62%,#1b1b1d 75%);transform:scale(0)}
+.lp .etich{inset:30%;box-shadow:0 0 0 .5em #232325}
+.nuovo .liscio{transform:none}.nuovo .etich{transform:scale(0)}
+.incide .liscio{transform:scale(.4);transition:transform .95s linear}
+.timbro .liscio{transform:scale(0)}.timbro .etich{transform:none;transition:transform .3s cubic-bezier(.3,1.7,.6,1)}
+.incide .spin{animation-play-state:running}
+.luce{pointer-events:none;background:conic-gradient(from 160deg,#fff0 0 4%,#ffffff2e 9%,#fff0 14% 54%,#ffffff24 59%,#fff0 64%)}
+/* braccio che incide */
+.carro{transform:translateX(var(--cx,0em));transition:transform .4s ease-in-out}.incide .carro{transition:transform .95s linear}
+.taglia{transform-origin:14em 30em;transform:rotate(-44deg);transition:transform .42s ease-in-out}.giu .taglia{transform:rotate(-6deg)}
+.truciolo{width:2.4em;height:2.4em;border:.28em solid #1c1b1a;border-color:#1c1b1a #1c1b1a #0000 #0000;border-radius:50%;pointer-events:none}
+/* braccio che legge: sagoma piatta sul piano del disco, tre strati per lo spessore */
+.braccio{left:89em;width:0;height:0;transform:translateY(var(--su,-1.6em)) scaleY(.407) rotate(var(--r,1.57rad));transition:transform .55s ease-in-out;pointer-events:none}
+.go .braccio{--su:0em}.b0{top:34.5em}.b1{top:33.6em}.b2{top:32.7em}
+.braccio svg{position:absolute;left:-8em;top:-8em;width:60em;height:16em}
+.pomo{left:72.5em;top:51em;width:15em;height:12em;border-radius:50%}.pomo svg{width:4.4em;height:4.4em;margin:auto;transform:translateY(-1.1em) scaleY(.5)}
+/* comandi */
+.bar{max-width:700px;margin:6px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}
+.seek{grid-column:1/-1;height:32px;margin:0;--pieno:#ee5a24;--vuoto:#cbb9a5}
+.ctl{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:18px;margin-top:4px}
+.ctl button{width:50px;height:50px;padding:15px;border-radius:50%;background:radial-gradient(circle at 40% 28%,#55565a,#1d1d1f 62%);color:#fff;box-shadow:0 4px 0 #0c0c0d}
+.ctl .big{width:72px;height:72px;padding:24px;color:#1c1b1a;background:radial-gradient(circle,#fbfaf8 0 56%,#0000 57%),repeating-conic-gradient(#cfcac3 0 5deg,#f7f5f2 5deg 10deg);box-shadow:0 5px 0 #b9b2a9}
+.ctl button:active{transform:translateY(3px);box-shadow:none}
+/* dischi in busta */
+.buste{max-width:860px;margin:30px auto 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px 26px;align-items:start}
+.buste button{text-align:left;font-size:13px;font-weight:600;line-height:1.25}
+.busta{display:block;position:relative;aspect-ratio:1;margin-bottom:8px}
+.busta img{position:relative;border-radius:3px;box-shadow:0 3px 8px #0004}
+.busta i{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#ee5a24 0 18%,#0000 19%),repeating-radial-gradient(circle,#19191a 0 2px,#2e2e30 2px 3px);transform:translateX(20%);transition:transform .25s,opacity .25s}
+.buste button:hover .busta i{transform:translateX(30%)}.buste .out .busta i{transform:translateX(60%);opacity:0}.buste [aria-current]{color:#b83a0c}
+@media(max-width:700px){.buste{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 22px;padding-right:12px;margin-top:24px}.ctl{margin-top:0}}

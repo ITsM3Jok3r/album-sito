@@ -9,6 +9,8 @@
 <a class="gira" href="giradischi.html"><span class="fig"></span><b>Giradischi</b><span>Scegli un vinile e guardalo volare sul piatto</span></a>
 <a class="lett" href="mp3.html"><span class="fig"></span><b>MP3</b><span>Gira la ghiera col dito, come una volta</span></a>
 <a class="spar" href="sparsi.html"><span class="fig"></span><b>Sparsi</b><span>Trascina i dischi e tocca quello che vuoi</span></a>
+<a class="port" href="portatile.html"><span class="fig"></span><b>Portatile</b><span>Un braccio incide il disco, l'altro lo suona</span></a>
+<a class="sint" href="synth.html"><span class="fig"></span><b>Synth</b><span>Tasti, manopole e un nastro che gira</span></a>
 </main>
 <noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
 <script src="album.js"></script><script src="js/player.js"></script>
@@ -16,5 +18,7 @@
 $('.gira .fig').innerHTML = disco('vin', 0);
 $('.lett .fig').innerHTML = `<span class="mini"><span>${copertina(6)}</span><i></i></span>`;
 $('.spar .fig').innerHTML = [2, 3, 7, 5, 1, 4, 0].map(i => disco('pic', i % BRANI.length)).join('');
+$('.port .fig').innerHTML = `<span class="valigia"><span class="lpm">${copertina(5)}</span></span>`;
+$('.sint .fig').innerHTML = `<span class="minis"><b></b>${'<i></i>'.repeat(4)}${'<u></u>'.repeat(8)}</span>`;
 </script>
 </body></html>

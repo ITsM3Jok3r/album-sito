@@ -1,6 +1,6 @@
 'use strict';
 {
-  const au = Player.au, piatto = $('#piatto'), mat = $('.mat'), deck = $('.deck'), stage = $('.stage');
+  const piatto = $('#piatto'), mat = $('.mat'), deck = $('.deck'), stage = $('.stage');
   const meta = Math.ceil(BRANI.length / 2), codice = i => (i < meta ? 'A' : 'B') + (i % meta + 1); // lato e traccia, come su un LP
   let posato = -1, voli = [];
 
@@ -39,8 +39,8 @@
   const tacche = $$('#tk rect'), barre = $$('#wv rect');
   let gira = false;
   const onda = () => {
-    const on = Player.suona(), l = BRANI[Player.cur]?.onda?.livelli, t = Math.floor(au.currentTime * 25);
-    barre.forEach((b, i) => { const s = Math.abs(i - 9), h = on && l ? 2 + 26 * (parseInt(l[Math.max(0, t - s)] || '0', 36) / 35) * (1 - s / 13) : 2; b.setAttribute('height', h); b.setAttribute('y', 50 - h / 2); });
+    const on = Player.suona();
+    barre.forEach((b, i) => { const s = Math.abs(i - 9), h = 2 + 26 * Player.livello(-s) * (1 - s / 13); b.setAttribute('height', h); b.setAttribute('y', 50 - h / 2); });
     if (on && !calmo.matches) requestAnimationFrame(onda); else gira = false;
   };
 

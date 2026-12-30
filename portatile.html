@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Portatile</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/portatile.css">
+</head><body data-pagina="portatile">
+<main>
+<header><h1 data-album></h1><p data-artista></p></header>
+<div class="stage">
+<svg class="corpo" viewBox="0 0 1000 880" aria-hidden="true"></svg>
+<div class="piano"><div class="gomma"></div><div class="lp spin"></div><div class="luce"></div></div>
+<svg class="perno" viewBox="0 0 1000 880" aria-hidden="true"></svg>
+<div class="carro" aria-hidden="true"><svg class="piede" viewBox="0 0 1000 880"></svg><svg class="taglia" viewBox="0 0 1000 880"></svg></div>
+<div class="braccio b0"></div><div class="braccio b1"></div><div class="braccio b2"></div>
+<button class="pomo" data-a="tog" tabindex="-1" aria-hidden="true"></button>
+</div>
+<div class="bar"><p class="nt" data-t="Scegli un disco da incidere"></p><p class="tm"></p><input class="seek" type="range" value="0" aria-label="Posizione nel brano">
+<div class="ctl"><button data-a="prev" aria-label="Precedente"></button><button class="big" data-a="tog" aria-label="Riproduci"></button><button data-a="next" aria-label="Successivo"></button></div></div>
+<div class="buste"></div>
+</main>
+<noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script><script src="js/portatile.js"></script>
+</body></html>

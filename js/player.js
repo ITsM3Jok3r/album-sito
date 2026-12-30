@@ -30,6 +30,8 @@ const Player = (() => {
   const inTransizione = () => busy || scende;
   const quota = () => cur < 0 || inTransizione() || !durata() ? 0 : Math.min(1, au.currentTime / durata());
   const suona = () => !busy && (scende || !au.paused);
+  // volume del brano (0-1) in questo istante, spostato di qualche venticinquesimo di secondo; da onde.js
+  const livello = (passi = 0) => suona() && !scende ? parseInt(BRANI[cur]?.onda?.livelli[Math.max(0, Math.floor(au.currentTime * 25) + passi)] || '0', 36) / 35 : 0;
   const avviso = t => { const e = $('#errore'); e.textContent = t; e.hidden = !t; };
   const parti = () => au.play().catch(disegna); // se il browser rifiuta, i comandi tornano su "play"
 
@@ -141,7 +143,7 @@ const Player = (() => {
     $$('.seek').forEach(e => { e.max = 1000; e.step = 'any'; e.addEventListener('input', () => vai(e.value / 1000 * durata())); });
     disegna();
   };
-  return { au, avvia, carica, alterna, vai, durata, quota, suona, get cur() { return cur; }, get busy() { return busy; } };
+  return { au, avvia, carica, alterna, vai, durata, quota, suona, livello, get cur() { return cur; }, get busy() { return busy; } };
 })();
 
 // Parti uguali in tutte le pagine
@@ -150,6 +152,6 @@ $$('[data-artista]').forEach(e => e.textContent = ALBUM.artista);
 document.title = ALBUM.titolo;
 document.body.insertAdjacentHTML('beforeend', '<p id="errore" role="alert" hidden></p>');
 if (ALBUM.confronto && document.body.dataset.pagina) {
-  const voci = [['giradischi', 'Giradischi'], ['mp3', 'MP3'], ['sparsi', 'Sparsi']];
+  const voci = [['giradischi', 'Giradischi'], ['mp3', 'MP3'], ['sparsi', 'Sparsi'], ['portatile', 'Portatile'], ['synth', 'Synth']];
   document.body.insertAdjacentHTML('afterbegin', `<nav aria-label="Versioni del sito"><p>${esc(ALBUM.avviso || '')}</p><div class="tabs">${voci.map(([f, t]) => `<a href="${f}.html"${f === document.body.dataset.pagina ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav>`);
 }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Synth</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/synth.css">
+</head><body data-pagina="synth">
+<main>
+<header><h1 data-album></h1><p data-artista></p></header>
+<div class="macchina"><div class="griglia">
+<div class="c cassa" aria-hidden="true"></div>
+<div class="c targa" aria-hidden="true"><b data-album></b><span data-artista></span></div>
+<div class="schermo"><div class="testa"><p class="nt" data-t="Scegli un brano"></p><p class="tm"></p></div>
+<div class="sch" data-s="brani"></div><div class="sch" data-s="nastro"></div><div class="sch" data-s="onda"></div><div class="sch" data-s="copertina"></div>
+<input class="seek" type="range" value="0" aria-label="Posizione nel brano"></div>
+<div class="manopole"></div>
+<div class="c led" aria-hidden="true"></div>
+<div class="modi"></div><div class="numeri"></div><div class="funzioni"></div>
+<div class="comandi"><button class="c indietro" data-a="prev" aria-label="Precedente"><i></i></button><button class="c via" data-a="tog" aria-label="Riproduci"></button><button class="c stop" data-a="stop" aria-label="Stop, torna all'inizio"><i></i></button><button class="c avanti" data-a="next" aria-label="Successivo"><i></i></button></div>
+<div class="punti" aria-hidden="true"></div><div class="tasti"></div>
+</div></div>
+<p class="nota">I tasti 1-8 sono i brani. La tastiera salta nei punti del brano. Le manopole si girano.</p>
+</main>
+<noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script><script src="js/synth.js"></script>
+</body></html>
