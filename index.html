@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Album</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/index.css">
+</head><body>
+<header><h1 data-album></h1><p data-artista></p></header>
+<main>
+<a class="gira" href="giradischi.html"><span class="fig"></span><b>Giradischi</b><span>Scegli un vinile e guardalo volare sul piatto</span></a>
+<a class="lett" href="mp3.html"><span class="fig"></span><b>MP3</b><span>Gira la ghiera col dito, come una volta</span></a>
+<a class="spar" href="sparsi.html"><span class="fig"></span><b>Sparsi</b><span>Trascina i dischi e tocca quello che vuoi</span></a>
+</main>
+<noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
+<script src="album.js"></script><script src="js/player.js"></script>
+<script>
+$('.gira .fig').innerHTML = disco('vin', 0);
+$('.lett .fig').innerHTML = `<span class="mini"><span>${copertina(6)}</span><i></i></span>`;
+$('.spar .fig').innerHTML = [2, 3, 7, 5, 1, 4, 0].map(i => disco('pic', i % BRANI.length)).join('');
+</script>
+</body></html>

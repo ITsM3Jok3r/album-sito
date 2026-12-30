@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>MP3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/mp3.css">
+</head><body data-pagina="mp3">
+<main>
+<header><h1 data-album></h1><p data-artista></p></header>
+<div class="mp3"><div class="pcb"></div><div class="scr"><div class="hd"><span id="st"></span><span id="hd"></span><span class="bat"></span></div><div class="mid"><div class="list"></div><div class="pv"></div></div><div class="np" hidden><span class="cv"></span><div class="inf"><p class="nt" data-t="Nessun brano"></p><p data-artista></p><p data-album></p><p id="nn"></p></div><input class="seek" type="range" value="0" aria-label="Posizione nel brano"><p class="tm"></p></div></div>
+<div class="pad"><button class="m" data-a="menu">MENU</button><button class="l" data-a="prev" aria-label="Precedente"></button><button class="r" data-a="next" aria-label="Successivo"></button><button class="o" data-a="tog" aria-label="Riproduci"></button><button class="k" data-a="ok" aria-label="Seleziona"></button></div></div>
+</main>
+<noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script><script src="js/mp3.js"></script>
+</body></html>
