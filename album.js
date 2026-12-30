@@ -6,6 +6,7 @@
 const ALBUM = {
   titolo: 'Nome album',
   artista: 'Nome artista',
+  copertina: 'copertine/album.jpg', // foto dell'album, accanto al titolo
   brani: [
     { titolo: 'Mezzogiorno',      audio: 'audio/01.mp3', copertina: 'copertine/01.jpg' },
     { titolo: 'Terza fila',       audio: 'audio/02.mp3', copertina: 'copertine/02.jpg' },

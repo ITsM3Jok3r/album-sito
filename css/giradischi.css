@@ -9,7 +9,7 @@
 .custodia::after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 1px #0000002e,inset 0 1px 0 1px #ffffff59;background:linear-gradient(90deg,#0003 0,#ffffff40 1.5%,#0000001f 3.5%,#0000 6%),linear-gradient(115deg,#ffffff2e,#fff0 45%)}
 .nome{min-height:1.5em;margin-top:8px;text-align:center;font-weight:600;font-size:18px;overflow-wrap:break-word}
 /* giradischi */
-body{font-family:Saira,system-ui,sans-serif}main{max-width:1080px;padding-top:16px}h1{font-weight:600;font-size:clamp(30px,4vw,42px);letter-spacing:0}header{margin-bottom:6px}
+body{font-family:Saira,system-ui,sans-serif}main{max-width:1080px;padding-top:16px}h1{font-weight:600;font-size:clamp(30px,4vw,42px);letter-spacing:0}header{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;margin-bottom:6px}header img{flex:none;width:84px;height:84px;border-radius:4px;box-shadow:0 3px 10px #0005}
 .stage{font-size:calc(min(960px,100vw - 32px)/100);width:100em;height:47em;margin:auto;position:relative;perspective:155em;perspective-origin:50% -10%}
 .deck{position:absolute;left:0;bottom:3em;width:100em;height:56em;transform-origin:50% 100%;transform:rotateX(46deg);transform-style:preserve-3d}
 .deck>*,.cyl,.cyl span{position:absolute}.deck .cyl,.plate{transform-style:preserve-3d}
@@ -45,4 +45,4 @@ button.cyl{color:#141414}.cyl .ico{display:grid;place-items:center}.cyl .ico svg
 .plate{width:76em;height:76em;left:4em;top:5em}.k1{display:none}.k2{left:77.5em;top:3.5em;width:17em;height:17em}
 .lcd{left:4.5em;top:91em;width:38em;height:26em;padding-top:2em;border-radius:13em}.lcd svg{height:11em}.lcd p{font-size:3.2em;padding:0 .8em}.k0{display:none}
 .prev{left:47em;top:97.6em;width:13em;height:13em}.ply{left:62.5em;top:94em;width:20em;height:20em}.next{left:85em;top:97.6em;width:13em;height:13em}
-.tag{left:68em;top:74.5em;width:28em;height:8em}.tag b{font-size:3.7em}.led{left:4em;top:75em;width:2.6em;height:4.4em}.l1{display:none}.scw{width:2.4em;height:2.4em}.shelf{--w:132px;margin:14px -16px 0}main{padding-top:8px}.nome{margin-top:2px}}
+.tag{left:68em;top:74.5em;width:28em;height:8em}.tag b{font-size:3.7em}.led{left:4em;top:75em;width:2.6em;height:4.4em}.l1{display:none}.scw{width:2.4em;height:2.4em}.shelf{--w:132px;margin:14px -16px 0}main{padding-top:8px}header{gap:12px;margin-bottom:10px}header img{width:64px;height:64px}.nome{margin-top:2px}}

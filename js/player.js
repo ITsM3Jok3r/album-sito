@@ -147,5 +147,6 @@ const Player = (() => {
 // Titolo, artista e messaggio d'errore
 $$('[data-album]').forEach(e => e.textContent = ALBUM.titolo);
 $$('[data-artista]').forEach(e => e.textContent = ALBUM.artista);
+$$('[data-foto]').forEach(e => e.src = indirizzo(ALBUM.copertina));
 document.title = ALBUM.titolo;
 document.body.insertAdjacentHTML('beforeend', '<p id="errore" role="alert" hidden></p>');
