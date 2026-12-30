@@ -1,11 +1,12 @@
 .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,#fff0 0 6%,#ffffff38 12%,#fff0 19% 55%,#ffffff2b 62%,#fff0 70%)}
 .fly{position:absolute;z-index:9;pointer-events:none;box-shadow:0 14px 28px #0005}
-/* vinili a ventaglio: quello al centro è di fronte, gli altri ruotano ai lati */
-.shelf{--w:196px;position:relative;height:calc(var(--w)*1.12);max-width:960px;margin:18px auto 0;perspective:calc(var(--w)*4.5);overflow-x:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.shelf:active{cursor:grabbing}
-.shelf button{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--w)*.06);width:var(--w);height:var(--w);border-radius:50%;touch-action:pan-y;will-change:transform}
-.shelf .vin{--passo:7.2%;--fini:#b4b4bc1f}
-.slot{display:block;position:relative;border-radius:50%;box-shadow:0 0 0 calc(var(--w)*.05*var(--v,0)) #fff,0 calc(var(--w)*.06) calc(var(--w)*.14) #0005}
-.out .slot{background:#dcdee0;box-shadow:0 0 0 calc(var(--w)*.05*var(--v,0)) #fff,inset 0 2px 8px #0003}.out .disc{background:none!important;box-shadow:inset 0 0 0 1px #0003;opacity:.4}.out .disc::after{background:#dcdee0}
+/* custodie a ventaglio: quella al centro è di fronte e più alta, le altre ruotano ai lati; il vinile sta dietro la copertina */
+.shelf{--w:176px;position:relative;height:calc(var(--w)*1.2);max-width:960px;margin:18px auto 0;perspective:calc(var(--w)*4.5);overflow-x:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.shelf:active{cursor:grabbing}
+.shelf button{position:absolute;left:calc(50% - var(--w)/2);top:calc(var(--w)*.16);width:var(--w);height:var(--w);border-radius:3px;touch-action:pan-y;will-change:transform}
+.slot{display:block;position:relative;height:100%}
+.shelf .vin{--passo:7.2%;--fini:#b4b4bc1f;position:absolute;inset:3%;transform:translateY(-9%);pointer-events:none}.out .vin{visibility:hidden}
+.custodia{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:#fff;box-shadow:0 calc(var(--w)*.05) calc(var(--w)*(.1 + .08*var(--v,0))) #0006}
+.custodia::after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 1px #0000002e,inset 0 1px 0 1px #ffffff59;background:linear-gradient(90deg,#0003 0,#ffffff40 1.5%,#0000001f 3.5%,#0000 6%),linear-gradient(115deg,#ffffff2e,#fff0 45%)}
 .nome{min-height:1.5em;margin-top:8px;text-align:center;font-weight:600;font-size:18px;overflow-wrap:break-word}
 /* giradischi */
 body{font-family:Saira,system-ui,sans-serif}main{max-width:1080px;padding-top:16px}h1{font-weight:600;font-size:clamp(30px,4vw,42px);letter-spacing:0}header{margin-bottom:6px}
@@ -44,4 +45,4 @@ button.cyl{color:#141414}.cyl .ico{display:grid;place-items:center}.cyl .ico svg
 .plate{width:76em;height:76em;left:4em;top:5em}.k1{display:none}.k2{left:77.5em;top:3.5em;width:17em;height:17em}
 .lcd{left:4.5em;top:91em;width:38em;height:26em;padding-top:2em;border-radius:13em}.lcd svg{height:11em}.lcd p{font-size:3.2em;padding:0 .8em}.k0{display:none}
 .prev{left:47em;top:97.6em;width:13em;height:13em}.ply{left:62.5em;top:94em;width:20em;height:20em}.next{left:85em;top:97.6em;width:13em;height:13em}
-.tag{left:68em;top:74.5em;width:28em;height:8em}.tag b{font-size:3.7em}.led{left:4em;top:75em;width:2.6em;height:4.4em}.l1{display:none}.scw{width:2.4em;height:2.4em}.shelf{--w:140px;margin:14px -16px 0}main{padding-top:8px}.nome{margin-top:2px}}
+.tag{left:68em;top:74.5em;width:28em;height:8em}.tag b{font-size:3.7em}.led{left:4em;top:75em;width:2.6em;height:4.4em}.l1{display:none}.scw{width:2.4em;height:2.4em}.shelf{--w:132px;margin:14px -16px 0}main{padding-top:8px}.nome{margin-top:2px}}

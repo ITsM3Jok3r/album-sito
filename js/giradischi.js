@@ -4,8 +4,8 @@
   const N = BRANI.length, scaffale = $('.shelf');
   let posato = -1, voli = [];
 
-  scaffale.innerHTML = BRANI.map((b, i) => `<button data-i="${i}" aria-label="${esc(b.titolo)}"><span class="slot">${disco('vin', i)}</span></button>`).join('');
-  const tasti = $$('button', scaffale), tasto = i => tasti[i], posto = i => $('.slot', tasti[i]);
+  scaffale.innerHTML = BRANI.map((b, i) => `<button data-i="${i}" aria-label="${esc(b.titolo)}"><span class="slot">${disco('vin', i)}<span class="custodia">${copertina(i)}</span></span></button>`).join('');
+  const tasti = $$('button', scaffale), tasto = i => tasti[i], vinile = i => $('.vin', tasti[i]);
 
   // ventaglio: pos è il punto in cui si è, meta quello verso cui si va; gira senza fine
   let pos = calmo.matches ? 0 : -2.5, meta = 0, raf = 0, ultimo = null, corsa = 0, v = 0, L = 0, prima = 0, passoLato = .37, mostrato = -1;
@@ -14,9 +14,9 @@
     tasti.forEach((b, i) => {
       const r = giro(i - pos), a = Math.abs(r), k = Math.min(1, a), x = Math.sign(r) * (k * .76 + Math.max(0, a - 1) * passoLato) * L;
       const o = Math.max(0, Math.min(1, (Math.min(4, N / 2) - a) * 1.6));
-      b.style.transform = `translate3d(${x}px,0,${-k * .3 * L}px) rotateY(${-Math.max(-1, Math.min(1, r)) * 56}deg)`;
+      b.style.transform = `translate3d(${x}px,${(k - 1) * .08 * L}px,${-k * .3 * L}px) rotateY(${-Math.max(-1, Math.min(1, r)) * 56}deg)`;
       b.style.zIndex = 50 - Math.round(a * 10); b.style.opacity = o; b.style.visibility = o ? '' : 'hidden';
-      b.style.setProperty('--v', 1 - k); b.firstChild.firstChild.style.transform = `rotate(${r * 35}deg)`;
+      b.style.setProperty('--v', 1 - k);
     });
     const c = ((Math.round(pos) % N) + N) % N; if (c !== mostrato) { mostrato = c; $('.nome').textContent = BRANI[c].titolo; }
   };
@@ -91,7 +91,7 @@
   };
 
   // un disco vola fra lo scaffale e il piatto
-  const vola = (i, da, a) => {
+  const vola = (i, da, a, easing) => {
     const A = da.getBoundingClientRect(), B = a.getBoundingClientRect(), D = Math.max(B.width, B.height), d = document.createElement('div');
     d.innerHTML = disco('vin', i, 'fly'); const e = d.firstChild;
     e.style.cssText = `left:${B.left + B.width / 2 - D / 2 + scrollX}px;top:${B.top + B.height / 2 - D / 2 + scrollY}px;width:${D}px`;
@@ -101,10 +101,17 @@
     return e.animate([
       { transform: `translate(${x}px,${y}px) scale(${sx},${sy})`, opacity: 1 },
       { transform: `translate(${x * .45}px,${y * .45 - 50}px) scale(${(ex + sx) / 2 * 1.08},${(ey + sy) / 2 * 1.08})`, opacity: 1, offset: .55 },
-      { transform: `scale(${ex},${ey})`, opacity: getComputedStyle(a.parentNode).opacity }
-    ], { duration: 750, easing: 'ease-in-out', fill: 'both' }).finished.catch(() => {});
+      { transform: `scale(${ex},${ey})`, opacity: getComputedStyle(a.closest('button') || a).opacity }
+    ], { duration: 750, easing, fill: 'both' }).finished.catch(() => {});
   };
-  const sgombra = () => { voli.forEach(e => e.remove()); voli = []; };
+  // il vinile scorre dietro la copertina: fuori dalla custodia o di nuovo dentro
+  const FUORI = 'translateY(-104%)';
+  const sfila = i => vinile(i).animate([{}, { transform: FUORI }], { duration: 420, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }).finished.catch(() => {});
+  const infila = i => { const e = vinile(i); e.style.transform = ''; e.animate([{ transform: FUORI }, {}], { duration: 380, easing: 'ease-out' }); };
+  const sgombra = () => {
+    voli.forEach(e => e.remove()); voli = [];
+    tasti.forEach((_, i) => { const e = vinile(i); e.getAnimations().forEach(a => a.cancel()); e.style.transform = ''; });
+  };
   const posa = i => { sgombra(); posato = i; piatto.innerHTML = disco('vin', i, 'spin') + '<span class="sheen"></span>'; };
 
   const anima = async (i, attivo) => {
@@ -113,13 +120,14 @@
     await attesa(420); if (!attivo()) return; // il braccio si alza
     if (vecchio >= 0) {
       piatto.innerHTML = '';
-      const ritorno = vola(vecchio, mat, posto(vecchio));
+      vinile(vecchio).style.transform = FUORI;
+      const ritorno = vola(vecchio, mat, vinile(vecchio), 'ease-in-out');
       await attesa(250); if (!attivo()) return;
-      ritorno.then(() => { if (attivo()) tasto(vecchio).classList.remove('out'); });
+      ritorno.then(() => { if (!attivo()) return; voli.shift()?.remove(); tasto(vecchio).classList.remove('out'); infila(vecchio); });
     }
-    tasto(i).classList.add('out');
-    await vola(i, posto(i), mat); if (!attivo()) return;
-    if (vecchio >= 0) { await attesa(260); if (!attivo()) return; }
+    await sfila(i); if (!attivo()) return;
+    const volo = vola(i, vinile(i), mat, 'cubic-bezier(.3,.3,.3,1)'); tasto(i).classList.add('out');
+    await volo; if (!attivo()) return;
     posa(i);
   };
 
