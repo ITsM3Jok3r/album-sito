@@ -1,11 +1,58 @@
 'use strict';
 {
   const piatto = $('#piatto'), mat = $('.mat'), deck = $('.deck'), stage = $('.stage');
-  const meta = Math.ceil(BRANI.length / 2), codice = i => (i < meta ? 'A' : 'B') + (i % meta + 1); // lato e traccia, come su un LP
+  const N = BRANI.length, scaffale = $('.shelf');
   let posato = -1, voli = [];
 
-  $('.shelf').innerHTML = BRANI.map((b, i) => `<button data-i="${i}"><span class="slot">${disco('vin', i)}</span><b>${codice(i)}</b>${esc(b.titolo)}</button>`).join('');
-  const tasto = i => $(`.shelf [data-i="${i}"]`), posto = i => $('.slot', tasto(i));
+  scaffale.innerHTML = BRANI.map((b, i) => `<button data-i="${i}" aria-label="${esc(b.titolo)}"><span class="slot">${disco('vin', i)}</span></button>`).join('');
+  const tasti = $$('button', scaffale), tasto = i => tasti[i], posto = i => $('.slot', tasti[i]);
+
+  // ventaglio: pos è il punto in cui si è, meta quello verso cui si va; gira senza fine
+  let pos = calmo.matches ? 0 : -2.5, meta = 0, raf = 0, ultimo = null, corsa = 0, v = 0, L = 0, prima = 0, passoLato = .37, mostrato = -1;
+  const giro = a => a - N * Math.round(a / N);
+  const metti = () => {
+    tasti.forEach((b, i) => {
+      const r = giro(i - pos), a = Math.abs(r), k = Math.min(1, a), x = Math.sign(r) * (k * .76 + Math.max(0, a - 1) * passoLato) * L;
+      const o = Math.max(0, Math.min(1, (Math.min(4, N / 2) - a) * 1.6));
+      b.style.transform = `translate3d(${x}px,0,${-k * .3 * L}px) rotateY(${-Math.max(-1, Math.min(1, r)) * 56}deg)`;
+      b.style.zIndex = 50 - Math.round(a * 10); b.style.opacity = o; b.style.visibility = o ? '' : 'hidden';
+      b.style.setProperty('--v', 1 - k); b.firstChild.firstChild.style.transform = `rotate(${r * 35}deg)`;
+    });
+    const c = ((Math.round(pos) % N) + N) % N; if (c !== mostrato) { mostrato = c; $('.nome').textContent = BRANI[c].titolo; }
+  };
+  const passo = t => {
+    // stessa velocità a 60 e a 120 Hz
+    const dt = Math.min(120, t - prima || 16); prima = t; raf = 0;
+    pos += (meta - pos) * (calmo.matches ? 1 : 1 - Math.exp(-dt / (ultimo !== null ? 24 : 110)));
+    if (Math.abs(meta - pos) < .002) pos = meta;
+    metti(); if (pos !== meta) muovi(); else prima = 0;
+  };
+  const muovi = () => raf ||= requestAnimationFrame(passo);
+  const centra = i => { meta = Math.round(pos + giro(i - pos)); muovi(); };
+  const misura = () => { L = tasti[0].offsetWidth; passoLato = Math.max(.36, Math.min(.52, (scaffale.clientWidth / L / 2 - 1.06) / 2)); metti(); };
+  new ResizeObserver(misura).observe(scaffale); misura(); muovi();
+
+  scaffale.addEventListener('pointerdown', e => { if (!e.isPrimary) return; ultimo = e.clientX; corsa = v = 0; });
+  scaffale.addEventListener('pointermove', e => {
+    if (ultimo === null || !e.isPrimary) return;
+    const d = e.clientX - ultimo; ultimo = e.clientX; corsa += Math.abs(d); if (corsa < 8) return;
+    if (!scaffale.hasPointerCapture(e.pointerId)) scaffale.setPointerCapture(e.pointerId);
+    v = v * .6 + d * .4; meta -= d / (L * .5); muovi();
+  });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (ultimo === null) return; ultimo = null; if (corsa >= 8) { meta = Math.round(meta - v * 5 / L); muovi(); } });
+  scaffale.addEventListener('click', e => { if (corsa >= 8) e.stopPropagation(); else { const b = e.target.closest('button'); if (b) centra(+b.dataset.i); } corsa = 0; }, true);
+  // rotella o trackpad in orizzontale; in verticale la pagina scorre come sempre
+  let fermo = 0;
+  scaffale.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); meta += e.deltaX / (L * .6); muovi();
+    clearTimeout(fermo); fermo = setTimeout(() => { meta = Math.round(meta); muovi(); }, 120);
+  }, { passive: false });
+  scaffale.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); const i = (mostrato + d + N) % N; centra(i); tasto(i).style.visibility = ''; tasto(i).focus({ preventScroll: true });
+  });
+  scaffale.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) centra(+e.target.dataset.i); });
 
   // cilindri: dischi impilati in profondità
   $('.plate').insertAdjacentHTML('afterbegin', [0, .5, 1, 1.5, 2, 2.4].map(z => `<span style="transform:translateZ(${z}em)"></span>`).join(''));
@@ -46,15 +93,16 @@
 
   // un disco vola fra lo scaffale e il piatto
   const vola = (i, da, a) => {
-    const A = da.getBoundingClientRect(), B = a.getBoundingClientRect(), d = document.createElement('div');
+    const A = da.getBoundingClientRect(), B = a.getBoundingClientRect(), D = Math.max(B.width, B.height), d = document.createElement('div');
     d.innerHTML = disco('vin', i, 'fly'); const e = d.firstChild;
-    e.style.cssText = `left:${B.left + scrollX}px;top:${B.top + scrollY}px;width:${B.width}px`;
+    e.style.cssText = `left:${B.left + B.width / 2 - D / 2 + scrollX}px;top:${B.top + B.height / 2 - D / 2 + scrollY}px;width:${D}px`;
     document.body.append(e); voli.push(e);
-    const x = A.left - B.left, y = A.top - B.top, s = A.width / B.width, sy = A.height / B.width, ey = B.height / B.width;
+    const x = A.left + A.width / 2 - B.left - B.width / 2, y = A.top + A.height / 2 - B.top - B.height / 2;
+    const sx = A.width / D, sy = A.height / D, ex = B.width / D, ey = B.height / D;
     return e.animate([
-      { transform: `translate(${x}px,${y}px) scale(${s},${sy})` },
-      { transform: `translate(${x * .45}px,${y * .45 - 50}px) scale(${(1 + s) / 2 * 1.08},${(ey + sy) / 2 * 1.08})`, offset: .55 },
-      { transform: `scale(1,${ey})` }
+      { transform: `translate(${x}px,${y}px) scale(${sx},${sy})`, opacity: 1 },
+      { transform: `translate(${x * .45}px,${y * .45 - 50}px) scale(${(ex + sx) / 2 * 1.08},${(ey + sy) / 2 * 1.08})`, opacity: 1, offset: .55 },
+      { transform: `scale(${ex},${ey})`, opacity: getComputedStyle(a.parentNode).opacity }
     ], { duration: 750, easing: 'ease-in-out', fill: 'both' }).finished.catch(() => {});
   };
   const sgombra = () => { voli.forEach(e => e.remove()); voli = []; };
@@ -79,12 +127,11 @@
   stretto.addEventListener('change', braccio);
   braccio();
   Player.avvia({
-    pronto: i => i === posato, anima, posa,
+    pronto: i => i === posato, anima, posa, scelto: centra,
     disegna() {
       deck.classList.toggle('go', Player.suona()); mira();
       if (!gira) { gira = true; onda(); }
-      $('#cd').textContent = Player.cur < 0 ? '--' : codice(Player.cur);
-      $$('.shelf button').forEach((b, i) => { b.classList.toggle('out', i === posato); if (i === Player.cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      tasti.forEach((b, i) => { b.classList.toggle('out', i === posato); if (i === Player.cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     },
     tempo(p) { if (!Player.busy) mira(); tacche.forEach((b, j) => b.setAttribute('opacity', j < p * 48 ? 1 : .28)); }
   });

@@ -109,8 +109,7 @@ const Player = (() => {
   }
   function tempo() {
     const p = quota(), d = durata(), ora = minuti(p * d), tot = minuti(d);
-    $$('.seek').forEach(e => { e.value = p * 1000; e.style.setProperty('--p', p * 100 + '%'); e.disabled = cur < 0; e.setAttribute('aria-valuetext', `${ora} di ${tot}`); });
-    $$('.tm').forEach(e => e.textContent = cur < 0 ? '' : `${ora} / ${tot}`);
+    $$('.tm').forEach(e => e.textContent = cur < 0 ? '-:-- / -:--' : `${ora} / ${tot}`);
     vista.tempo?.(p);
   }
 
@@ -140,15 +139,13 @@ const Player = (() => {
 
   const avvia = v => {
     vista = v; Object.assign(azioni, v.azioni);
-    $$('.seek').forEach(e => { e.max = 1000; e.step = 'any'; e.addEventListener('input', () => vai(e.value / 1000 * durata())); });
     disegna();
   };
   return { au, avvia, carica, alterna, vai, durata, quota, suona, livello, get cur() { return cur; }, get busy() { return busy; } };
 })();
 
-// Titolo, artista, messaggio d'errore e avviso
+// Titolo, artista e messaggio d'errore
 $$('[data-album]').forEach(e => e.textContent = ALBUM.titolo);
 $$('[data-artista]').forEach(e => e.textContent = ALBUM.artista);
 document.title = ALBUM.titolo;
 document.body.insertAdjacentHTML('beforeend', '<p id="errore" role="alert" hidden></p>');
-if (ALBUM.avviso) document.body.insertAdjacentHTML('afterbegin', `<p class="avviso">${esc(ALBUM.avviso)}</p>`);

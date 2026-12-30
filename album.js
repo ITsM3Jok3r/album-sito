@@ -4,10 +4,8 @@
 // 3. Dalla cartella del progetto lanciare: node strumenti/crea-onde.js
 //    (ricalcola le forme d'onda; richiede ffmpeg).
 const ALBUM = {
-  titolo: 'Luglio corto',
+  titolo: 'Nome album',
   artista: 'Nome artista',
-  // avviso: riga in cima alla pagina. Con i contenuti veri: avviso: ''
-  avviso: 'Titoli, copertine e suoni sono di prova',
   brani: [
     { titolo: 'Mezzogiorno',      audio: 'audio/01.mp3', copertina: 'copertine/01.jpg' },
     { titolo: 'Terza fila',       audio: 'audio/02.mp3', copertina: 'copertine/02.jpg' },
