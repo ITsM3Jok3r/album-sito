@@ -87,6 +87,9 @@ const Player = (() => {
       if (attivo()) { scende = false; parti(); disegna(); }
     });
   };
+  // Da chiamare in pointerdown sui comandi che si girano e avviano un brano al rilascio: su iPhone dopo un trascinamento
+  // non arriva nessun click e al rilascio Safari rifiuta play(), a meno che l'elemento non sia già stato sbloccato.
+  const sblocca = () => { if (cur < 0) { au.play().catch(() => {}); au.pause(); } };
   const riprendi = () => inTransizione() ? concludi(true) : cur < 0 || guasto ? carica(Math.max(cur, 0)) : parti();
   const ferma = () => { au.pause(); if (inTransizione()) concludi(false); };
   const alterna = () => inTransizione() || !au.paused ? ferma() : riprendi();
@@ -147,7 +150,7 @@ const Player = (() => {
     $$('.seek').forEach(e => { e.max = 1000; e.step = 'any'; e.addEventListener('input', () => vai(e.value / 1000 * durata())); });
     disegna();
   };
-  return { au, avvia, carica, alterna, vai, durata, quota, suona, livello, get cur() { return cur; }, get busy() { return busy; } };
+  return { au, avvia, carica, sblocca, alterna, vai, durata, quota, suona, livello, get cur() { return cur; }, get busy() { return busy; } };
 })();
 
 // Parti uguali in tutte le pagine

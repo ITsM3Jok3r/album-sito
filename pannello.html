@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Pannello</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5ede7">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/pannello.css">
+</head><body data-pagina="pannello">
+<main>
+<header><h1 data-album></h1><p data-artista></p></header>
+<div class="fogli">
+<div class="davanti">
+<section class="player"><button class="righe" data-a="lista" aria-label="Lista dei brani" aria-expanded="true"><i></i><i></i><i></i></button><div><div class="testa"><h2>PLAYER</h2><p class="stato"></p></div>
+<div class="tempo"><p class="ore" aria-hidden="true"><span><small>Mm</small><b></b></span><em>:</em><span><small>Ss</small><b></b></span></p><button data-a="resta" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9M12 12l-6 6"/></svg><span></span></button></div><div class="barre"><input class="seek" type="range" value="0" aria-label="Posizione nel brano"><i></i></div></div></section>
+<section class="azioni"><h2>AZIONI</h2><div><button data-a="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Precedente</button><button data-a="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Successivo</button><button data-a="caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l9 10h5M3 17h4l3-3.300M13.500 9.700L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>A caso</button></div></section>
+<section class="comandi"><h2>COMANDI</h2><div class="levette"><button data-a="leva"><i></i><span></span></button><button data-a="bis" aria-pressed="false"><i></i><span>Ripeti</span></button></div>
+<div class="pomo" role="slider" tabindex="0" aria-label="Scelta del brano" aria-valuemin="1"><svg viewBox="0 0 260 260" aria-hidden="true"><path class="arco"/><circle cx="134" cy="134" r="101"/><circle class="faccia" cx="130" cy="130" r="101"/><g class="tacca"><circle cx="130" cy="54" r="9"/><path d="M130 70v20"/></g></svg></div></section>
+<section class="brano"><div class="testa"><h2>BRANO</h2><p data-album></p></div><div class="cop"></div><p class="num"></p><p class="tit"></p><p class="des"></p></section>
+</div>
+<div class="dietro"><b class="grande" aria-hidden="true"></b><div class="lista"></div><p class="piede"><i></i><span>LISTA <b data-artista></b></span></p></div>
+</div>
+</main>
+<noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script><script src="js/pannello.js"></script>
+</body></html>

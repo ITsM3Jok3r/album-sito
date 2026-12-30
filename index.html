@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/index.css">
 </head><body>
 <header><h1 data-album></h1><p data-artista></p></header>
-<p class="invito">Nove idee per il sito dell'album. Aprile, ascolta un brano e scegli la tua preferita.</p>
+<p class="invito">Undici idee per il sito dell'album. Aprile, ascolta un brano e scegli la tua preferita.</p>
 <main>
 <a class="gira" href="giradischi.html"><span class="fig"></span><b><small>1</small> Giradischi</b><span>Il vinile vola sul piatto</span></a>
 <a class="lett" href="mp3.html"><span class="fig"></span><b><small>2</small> MP3</b><span>La ghiera si gira col dito</span></a>
@@ -16,6 +16,8 @@
 <a class="cuf" href="cuffiette.html"><span class="fig"></span><b><small>7</small> Cuffiette</b><span>Il lettore disegnato a mano</span></a>
 <a class="fin" href="finestra.html"><span class="fig"></span><b><small>8</small> Finestra</b><span>Un programma anni '90</span></a>
 <a class="cas" href="cassetta.html"><span class="fig"></span><b><small>9</small> Cassetta</b><span>Lato A e lato B</span></a>
+<a class="reg" href="registratore.html"><span class="fig"></span><b><small>10</small> Registratore</b><span>L'onda scorre sotto l'ago rosso</span></a>
+<a class="pan" href="pannello.html"><span class="fig"></span><b><small>11</small> Pannello</b><span>Levette, barrette e un pomello</span></a>
 </main>
 <noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
 <script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script>
@@ -29,5 +31,7 @@ $('.pil .fig').innerHTML = `<span class="torre">${[3, 0, 1].map((i, k) => `<span
 $('.cuf .fig').innerHTML = `<span class="ipo"><u></u><i>${copertina(6)}</i></span>`;
 $('.fin .fig').innerHTML = `<span class="w95"><em>${esc(ALBUM.titolo)}</em><svg viewBox="0 0 60 30" preserveAspectRatio="none">${picchi(3, 30).map((v, i) => `<rect x="${i * 2}" y="${15 - v * 12}" width="2" height="${v * 24}" fill="#dcd9de"/>`).join('')}</svg><u></u></span>`;
 $('.cas .fig').innerHTML = `<span class="k7" style="--c:${tinta(2)}"><em>${esc(BRANI[2].titolo)}</em><i></i><i></i></span>`;
+$('.reg .fig').innerHTML = `<span class="tav"><svg viewBox="0 0 232 40"><path d="${picchi(4, 46).map((v, i) => `M${i * 3 + 12} ${19 - v * 13}v${2 + v * 26}`).join('')}" stroke="#333" stroke-width="1.500"/><path d="M152 4V40" stroke="#d0454c" stroke-width="2"/></svg><b></b><i></i><u></u><u></u></span>`;
+$('.pan .fig').innerHTML = `<span class="fogl"><span><s></s><i></i><em>${esc(BRANI[1].titolo)}</em></span></span>`;
 </script>
 </body></html>

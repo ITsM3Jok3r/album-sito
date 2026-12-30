@@ -29,7 +29,7 @@
   $$('.man').forEach(m => {
     const nome = m.dataset.m, [scatto, fai] = passi[nome]; let ultimo = null, resto = 0, corsa = 0, g = 0, primo = 0;
     const angolo = e => { const b = m.firstChild.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 57.3; };
-    m.addEventListener('pointerdown', e => { if (!e.isPrimary) return; ultimo = angolo(e); resto = corsa = 0; primo = sel; m.setPointerCapture(e.pointerId); });
+    m.addEventListener('pointerdown', e => { if (!e.isPrimary) return; if (nome === 'brano') Player.sblocca(); ultimo = angolo(e); resto = corsa = 0; primo = sel; m.setPointerCapture(e.pointerId); });
     m.addEventListener('pointermove', e => {
       if (ultimo === null || !e.isPrimary) return;
       const a = angolo(e), d = (a - ultimo + 540) % 360 - 180; ultimo = a; corsa += Math.abs(d); if (corsa < 10) return;
