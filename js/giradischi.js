@@ -80,10 +80,9 @@
     $$('.tone').forEach(e => e.style.setProperty('--r', a + 'rad'));
   };
 
-  // display: tacche di avanzamento e forma d'onda precalcolata (onde.js), mai analisi dal vivo
-  $('#tk').innerHTML = Array.from({ length: 48 }, (_, i) => `<rect x="49" y="4" width="2" height="6" fill="#fff" transform="rotate(${i * 7.5} 50 50)"/>`).join('');
+  // display: forma d'onda precalcolata (onde.js), mai analisi dal vivo
   $('#wv').innerHTML = Array.from({ length: 19 }, (_, i) => `<rect x="${21.5 + i * 3.1}" y="49" width="1.7" height="2"/>`).join('');
-  const tacche = $$('#tk rect'), barre = $$('#wv rect');
+  const barre = $$('#wv rect');
   let gira = false;
   const onda = () => {
     const on = Player.suona();
@@ -133,6 +132,6 @@
       if (!gira) { gira = true; onda(); }
       tasti.forEach((b, i) => { b.classList.toggle('out', i === posato); if (i === Player.cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     },
-    tempo(p) { if (!Player.busy) mira(); tacche.forEach((b, j) => b.setAttribute('opacity', j < p * 48 ? 1 : .28)); }
+    tempo() { if (!Player.busy) mira(); }
   });
 }
