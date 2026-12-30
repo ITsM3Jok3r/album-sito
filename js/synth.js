@@ -21,11 +21,11 @@
 
   const vista = v => { schermo.dataset.vista = v; $$('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
   const altra = n => vista(VISTE[(VISTE.indexOf(schermo.dataset.vista) + n + VISTE.length) % VISTE.length]);
-  const tinta = n => { colore = (colore + n + COLORI.length) % COLORI.length; document.body.style.setProperty('--acc', COLORI[colore]); };
+  const cambiaColore = n => { colore = (colore + n + COLORI.length) % COLORI.length; document.body.style.setProperty('--acc', COLORI[colore]); };
   const punta = i => { sel = (i + BRANI.length) % BRANI.length; voci.forEach((b, j) => b.classList.toggle('sel', j === sel)); };
 
   // manopole: si girano col dito; un tocco semplice fa un passo
-  const passi = { brano: [40, n => { vista('brani'); punta(sel + n); }], posizione: [13, n => Player.vai(au.currentTime + n * Player.durata() / 80)], vista: [60, altra], colore: [50, tinta] };
+  const passi = { brano: [40, n => { vista('brani'); punta(sel + n); }], posizione: [13, n => Player.vai(au.currentTime + n * Player.durata() / 80)], vista: [60, altra], colore: [50, cambiaColore] };
   $$('.man').forEach(m => {
     const nome = m.dataset.m, [scatto, fai] = passi[nome]; let ultimo = null, resto = 0, corsa = 0, g = 0, primo = 0;
     const angolo = e => { const b = m.firstChild.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 57.3; };
@@ -65,8 +65,8 @@
     azioni,
     scelto(i) {
       punta(i); if (schermo.dataset.vista === 'brani') vista('nastro');
-      const l = BRANI[i].onda?.livelli || '', t = l.length / BARRE;
-      barre.forEach((b, j) => { let m = 0; for (let x = Math.floor(j * t); x < (j + 1) * t; x++) m = Math.max(m, parseInt(l[x] || '0', 36)); const h = 4 + m / 35 * 88; b.setAttribute('y', 50 - h / 2); b.setAttribute('height', h); });
+      const alti = picchi(i, BARRE);
+      barre.forEach((b, j) => { const h = 4 + alti[j] * 88; b.setAttribute('y', 50 - h / 2); b.setAttribute('height', h); });
     },
     disegna() {
       const i = Player.cur; if (!gira) { gira = true; anima(); }

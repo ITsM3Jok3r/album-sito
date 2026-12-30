@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Finestra</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/finestra.css">
+</head><body data-pagina="finestra">
+<main>
+<div class="win" id="lettore"><div class="barra"><span class="icd"></span><h1 data-album></h1><button data-a="riduci" aria-label="Riduci a icona"><i class="r"></i></button><button data-a="ingrandisci" aria-label="Ingrandisci"><i class="g"></i></button><a href="index.html" aria-label="Chiudi e torna alla home"><i class="x">×</i></a></div>
+<div class="interno"><div class="menu"></div>
+<div class="onda"><svg viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><path class="fondo"/><path class="forma"/></svg><div class="cop"></div><i class="cursore"></i><p class="nt" data-t="Apri un brano"></p></div>
+<div class="tasti"><button class="b via" data-a="tog" aria-label="Riproduci"></button><button class="b" data-a="stop" aria-label="Stop"><i class="q"></i></button><button class="b" data-a="prev" aria-label="Precedente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4v16L2 12zM22 4v16L12 12z"/></svg></button><input class="seek" type="range" value="0" aria-label="Posizione nel brano"><button class="b" data-a="next" aria-label="Successivo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4v16l10-8zM12 4v16l10-8z"/></svg></button></div>
+<div class="stato"><p id="tot"></p><p id="trk"></p></div></div></div>
+<div class="icone"></div>
+<div class="win info" role="dialog" aria-label="Informazioni" hidden><div class="barra"><b>Informazioni</b><button data-a="ok" aria-label="Chiudi"><i class="x">×</i></button></div><div class="corpo"><span class="icd"></span><p><b data-album></b><br><span data-artista></span></p><button class="b" data-a="ok">OK</button></div></div>
+</main>
+<noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script><script src="js/finestra.js"></script>
+</body></html>

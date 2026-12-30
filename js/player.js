@@ -17,6 +17,10 @@ const copertina = i => `<img src="${esc(BRANI[i].copertina)}" alt="" draggable="
 const disco = (tipo, i, extra = '') => `<span class="disc ${tipo} ${extra}"><i>${copertina(i)}</i></span>`;
 const icona = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 const PLAY = icona('M6 2l16 10L6 22z'), PAUSA = icona('M5 3h5v18H5zM14 3h5v18h-5z'), INDIETRO = icona('M3 3h3v18H3zM21 3v18L8 12z'), AVANTI = icona('M18 3h3v18h-3zM3 3v18l13-9z');
+// n picchi (0-1) lungo tutto il brano, per disegnarne la forma d'onda
+const picchi = (i, n) => { const l = BRANI[i].onda?.livelli || '', t = l.length / n; return Array.from({ length: n }, (_, j) => { let m = 0; for (let x = Math.floor(j * t); x < (j + 1) * t; x++) m = Math.max(m, parseInt(l[x] || '0', 36)); return m / 35; }); };
+const tinta = i => BRANI[i].onda?.colore || '#77736c'; // colore dominante della copertina
+const scura = c => { const [r, g, b] = [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)); return r * .3 + g * .59 + b * .11 < 140; };
 const minuti = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 const Player = (() => {
@@ -101,7 +105,7 @@ const Player = (() => {
 
   function disegna() {
     const attivo = inTransizione() || !au.paused;
-    $$('[data-a=tog]').forEach(b => { ($('.ico', b) || b).innerHTML = attivo ? PAUSA : PLAY; b.setAttribute('aria-label', attivo ? 'Pausa' : 'Riproduci'); });
+    $$('[data-a=tog]').forEach(b => { if (!b.classList.contains('cd')) ($('.ico', b) || b).innerHTML = attivo ? PAUSA : PLAY; b.setAttribute('aria-label', attivo ? 'Pausa' : 'Riproduci'); });
     $$('[data-t]').forEach(e => e.textContent = cur < 0 ? e.dataset.t : BRANI[cur].titolo);
     document.title = cur < 0 ? ALBUM.titolo : `${BRANI[cur].titolo} · ${ALBUM.titolo}`;
     if (ms) ms.playbackState = cur < 0 ? 'none' : attivo ? 'playing' : 'paused';
@@ -151,7 +155,5 @@ $$('[data-album]').forEach(e => e.textContent = ALBUM.titolo);
 $$('[data-artista]').forEach(e => e.textContent = ALBUM.artista);
 document.title = ALBUM.titolo;
 document.body.insertAdjacentHTML('beforeend', '<p id="errore" role="alert" hidden></p>');
-if (ALBUM.confronto && document.body.dataset.pagina) {
-  const voci = [['giradischi', 'Giradischi'], ['mp3', 'MP3'], ['sparsi', 'Sparsi'], ['portatile', 'Portatile'], ['synth', 'Synth']];
-  document.body.insertAdjacentHTML('afterbegin', `<nav aria-label="Versioni del sito"><p>${esc(ALBUM.avviso || '')}</p><div class="tabs">${voci.map(([f, t]) => `<a href="${f}.html"${f === document.body.dataset.pagina ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav>`);
-}
+if (ALBUM.confronto && document.body.dataset.pagina)
+  document.body.insertAdjacentHTML('afterbegin', `<nav><a class="casa" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>Tutte le idee</a><p>${esc(ALBUM.avviso || '')}</p></nav>`);

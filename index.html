@@ -5,20 +5,29 @@
 <link rel="stylesheet" href="css/comune.css"><link rel="stylesheet" href="css/index.css">
 </head><body>
 <header><h1 data-album></h1><p data-artista></p></header>
+<p class="invito">Nove idee per il sito dell'album. Aprile, ascolta un brano e scegli la tua preferita.</p>
 <main>
-<a class="gira" href="giradischi.html"><span class="fig"></span><b>Giradischi</b><span>Scegli un vinile e guardalo volare sul piatto</span></a>
-<a class="lett" href="mp3.html"><span class="fig"></span><b>MP3</b><span>Gira la ghiera col dito, come una volta</span></a>
-<a class="spar" href="sparsi.html"><span class="fig"></span><b>Sparsi</b><span>Trascina i dischi e tocca quello che vuoi</span></a>
-<a class="port" href="portatile.html"><span class="fig"></span><b>Portatile</b><span>Un braccio incide il disco, l'altro lo suona</span></a>
-<a class="sint" href="synth.html"><span class="fig"></span><b>Synth</b><span>Tasti, manopole e un nastro che gira</span></a>
+<a class="gira" href="giradischi.html"><span class="fig"></span><b><small>1</small> Giradischi</b><span>Il vinile vola sul piatto</span></a>
+<a class="lett" href="mp3.html"><span class="fig"></span><b><small>2</small> MP3</b><span>La ghiera si gira col dito</span></a>
+<a class="spar" href="sparsi.html"><span class="fig"></span><b><small>3</small> Sparsi</b><span>Dischi da trascinare</span></a>
+<a class="port" href="portatile.html"><span class="fig"></span><b><small>4</small> Portatile</b><span>Incide il disco e lo suona</span></a>
+<a class="sint" href="synth.html"><span class="fig"></span><b><small>5</small> Synth</b><span>Tasti, manopole e nastro</span></a>
+<a class="pil" href="pila.html"><span class="fig"></span><b><small>6</small> Pila</b><span>Custodie da scorrere e aprire</span></a>
+<a class="cuf" href="cuffiette.html"><span class="fig"></span><b><small>7</small> Cuffiette</b><span>Il lettore disegnato a mano</span></a>
+<a class="fin" href="finestra.html"><span class="fig"></span><b><small>8</small> Finestra</b><span>Un programma anni '90</span></a>
+<a class="cas" href="cassetta.html"><span class="fig"></span><b><small>9</small> Cassetta</b><span>Lato A e lato B</span></a>
 </main>
 <noscript><p>Per ascoltare l'album serve JavaScript.</p></noscript>
-<script src="album.js"></script><script src="js/player.js"></script>
+<script src="album.js"></script><script src="onde.js"></script><script src="js/player.js"></script>
 <script>
 $('.gira .fig').innerHTML = disco('vin', 0);
 $('.lett .fig').innerHTML = `<span class="mini"><span>${copertina(6)}</span><i></i></span>`;
 $('.spar .fig').innerHTML = [2, 3, 7, 5, 1, 4, 0].map(i => disco('pic', i % BRANI.length)).join('');
 $('.port .fig').innerHTML = `<span class="valigia"><span class="lpm">${copertina(5)}</span></span>`;
 $('.sint .fig').innerHTML = `<span class="minis"><b></b>${'<i></i>'.repeat(4)}${'<u></u>'.repeat(8)}</span>`;
+$('.pil .fig').innerHTML = `<span class="torre">${[3, 0, 1].map((i, k) => `<span style="--c:${tinta(i)};--f:${scura(tinta(i)) ? '#fff' : '#111'}"><i class="${k ? 'alto' : 'basso'}">${copertina(i)}</i><em>${esc(BRANI[i].titolo)}</em></span>`).join('')}</span>`;
+$('.cuf .fig').innerHTML = `<span class="ipo"><u></u><i>${copertina(6)}</i></span>`;
+$('.fin .fig').innerHTML = `<span class="w95"><em>${esc(ALBUM.titolo)}</em><svg viewBox="0 0 60 30" preserveAspectRatio="none">${picchi(3, 30).map((v, i) => `<rect x="${i * 2}" y="${15 - v * 12}" width="2" height="${v * 24}" fill="#dcd9de"/>`).join('')}</svg><u></u></span>`;
+$('.cas .fig').innerHTML = `<span class="k7" style="--c:${tinta(2)}"><em>${esc(BRANI[2].titolo)}</em><i></i><i></i></span>`;
 </script>
 </body></html>

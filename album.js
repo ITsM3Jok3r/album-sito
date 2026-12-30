@@ -1,12 +1,12 @@
 // UNICO FILE DA MODIFICARE per mettere i contenuti veri.
 // 1. Copiare gli MP3 in audio/ e le copertine quadrate (almeno 1000x1000) in copertine/.
-// 2. Aggiornare qui sotto titoli e nomi dei file. Le tre versioni sono disegnate per 8 brani.
+// 2. Aggiornare qui sotto titoli e nomi dei file. Le versioni sono disegnate per 8 brani.
 // 3. Dalla cartella del progetto lanciare: node strumenti/crea-onde.js
-//    (ricalcola la forma d'onda del display del giradischi; richiede ffmpeg).
+//    (ricalcola forme d'onda e colori delle copertine; richiede ffmpeg).
 const ALBUM = {
   titolo: 'Luglio corto',
   artista: 'Nome artista',
-  // Barra in alto per passare da una versione all'altra. A scelta fatta: confronto: false
+  // Bottone in alto per tornare alla home con tutte le idee. A scelta fatta: confronto: false
   confronto: true,
   avviso: 'Titoli, copertine e suoni sono di prova',
   brani: [
